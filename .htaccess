@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Jika file atau direktori tidak ada, lanjutkan dengan aturan rewrite
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Redirect dari /zikopanel/public/pages/ ke /zikopanel/
+    RewriteRule ^zikopanel/public/pages/(.+)$ zikopanel/$1 [R=301,L]
+
+    # Jika mengakses root, arahkan ke dashboard.php
+    RewriteRule ^zikopanel/?$ zikopanel/dashboard.php [L]
+</IfModule>

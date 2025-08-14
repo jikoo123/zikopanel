@@ -1,0 +1,43 @@
+{
+  "totalActiveUsers": 1250,
+  "apps": [
+    {
+      "name": "ABSENO",
+      "activeUsers": 450,
+      "icon": "../images/ABSENO.png",
+      "weeklyGrowth": 12,
+      "monthlyGrowth": 25,
+      "monthlyData": {
+        "labels": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun"],
+        "data": [320, 350, 380, 410, 430, 450]
+      }
+    },
+    {
+      "name": "BIMA",
+      "activeUsers": 580,
+      "icon": "../images/BIMA.png",
+      "weeklyGrowth": 8,
+      "monthlyGrowth": 18,
+      "monthlyData": {
+        "labels": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun"],
+        "data": [420, 450, 480, 510, 550, 580]
+      }
+    },
+    {
+      "name": "WACS",
+      "activeUsers": 220,
+      "icon": "../images/WACS.png",
+      "weeklyGrowth": 15,
+      "monthlyGrowth": 30,
+      "monthlyData": {
+        "labels": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun"],
+        "data": [150, 170, 180, 190, 200, 220]
+      }
+    }
+  ],
+  "userDistribution": {
+    "labels": ["ABSENO", "BIMA", "WACS"],
+    "data": [450, 580, 220],
+    "colors": ["rgba(106, 17, 203, 0.7)", "rgba(37, 117, 252, 0.7)", "rgba(25, 135, 84, 0.7)"]
+  }
+}

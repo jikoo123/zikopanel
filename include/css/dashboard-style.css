@@ -1,0 +1,253 @@
+/* Dashboard Admin Style - Visualisasi Data Pengguna */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-gradient: linear-gradient(135deg, #6a11cb, #2575fc);
+  --secondary-gradient: linear-gradient(135deg, #2575fc, #6a11cb);
+  --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  --hover-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+  --border-radius: 16px;
+  --transition-speed: 0.3s;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Admin Dashboard Header */
+.admin-dashboard-header {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.admin-dashboard-header h1 {
+  font-weight: 700;
+  color: #333;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.admin-dashboard-header h1::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 60%;
+  height: 4px;
+  background: var(--primary-gradient);
+  border-radius: 2px;
+  animation: slideRight 1s ease-out forwards;
+}
+
+@keyframes slideRight {
+  from { width: 0; }
+  to { width: 60%; }
+}
+
+/* Total Users Card */
+.total-users-card {
+  background: var(--primary-gradient);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  color: white;
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.total-users-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--hover-shadow);
+}
+
+.total-users-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+  opacity: 0;
+  transition: opacity var(--transition-speed);
+}
+
+.total-users-card:hover::before {
+  opacity: 1;
+}
+
+.total-users-card .card-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  opacity: 0.9;
+}
+
+.total-users-card .user-count {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.total-users-card .user-subtitle {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.total-users-card .icon {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-size: 3rem;
+  opacity: 0.2;
+}
+
+/* App User Cards */
+.app-user-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.app-user-card {
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.app-user-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--hover-shadow);
+}
+
+.app-user-card .card-header {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.app-user-card .app-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.app-user-card .app-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.app-user-card .app-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.app-user-card .app-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.app-user-card .status-badge {
+  padding: 0.35rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(25, 135, 84, 0.1);
+  color: #198754;
+}
+
+.app-user-card .card-body {
+  padding: 1.5rem;
+}
+
+.app-user-card .chart-container {
+  height: 200px;
+  margin-bottom: 1rem;
+}
+
+.app-user-card .user-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.app-user-card .stat-item {
+  text-align: center;
+}
+
+.app-user-card .stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+  line-height: 1;
+}
+
+.app-user-card .stat-label {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 0.25rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .app-user-cards {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .total-users-card .user-count {
+    font-size: 2.5rem;
+  }
+  
+  .app-user-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Unauthorized Message */
+.unauthorized-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.unauthorized-message h2 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.unauthorized-message p {
+  margin-bottom: 1.5rem;
+}
+
+.unauthorized-message .btn {
+  background: #dc3545;
+  border: none;
+  padding: 0.5rem 1.5rem;
+  font-weight: 600;
+  transition: all var(--transition-speed);
+}
+
+.unauthorized-message .btn:hover {
+  background: #c82333;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+}

@@ -1,0 +1,576 @@
+/* Modern, clean, and consistent layout for BIMA Cloud Panel */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css');
+
+body {
+  background: linear-gradient(135deg, #f6f8fa 0%, #ffffff 100%);
+  font-family: 'Inter', 'Montserrat', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  transition: all 0.3s ease;
+  color: #2d3436;
+}
+
+/* Global table improvements */
+.card {
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* DataTables global improvements */
+.dataTables_wrapper {
+  position: relative;
+  clear: both;
+}
+
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+  margin-bottom: 15px;
+}
+
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate {
+  margin-top: 15px;
+  padding-top: 10px;
+}
+
+/* Fix table alignment issues */
+table.dataTable {
+  clear: both;
+  margin-top: 15px !important;
+  margin-bottom: 15px !important;
+  max-width: none !important;
+  border-collapse: separate !important;
+}
+
+/* Improve row hover effect */
+table.dataTable tbody tr:hover {
+  background-color: rgba(13, 110, 253, 0.05);
+}
+
+/* Improve badge appearance */
+.badge {
+  display: inline-block;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: 4px;
+  transition: all 0.2s ease-in-out;
+}
+/* Sidebar styling moved to layout.css - AdminLTE style */
+/* Main content styling moved to layout.css - AdminLTE style */
+/* Toggle button styling moved to layout.css - AdminLTE style */
+.card-modern {
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  border: none;
+  background: #fff;
+}
+.form-label {
+  font-weight: 700;
+  color: #232526;
+}
+.form-select, .form-control {
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+.btn-primary {
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, #0d6efd 0%, #00a8ff 100%);
+  border: none;
+  box-shadow: 0 4px 15px rgba(13,110,253,0.2);
+  padding: 12px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0056b3 0%, #0d6efd 100%);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.btn-outline-primary {
+  border: 2px solid #0d6efd;
+  color: #0d6efd;
+  background: transparent;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 12px;
+}
+
+.btn-outline-primary:hover {
+  background: linear-gradient(135deg, #0d6efd 0%, #00a8ff 100%);
+  border-color: transparent;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(13,110,253,0.2);
+}
+
+/* Card hover animation */
+.card {
+  transform: translateY(0);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Input focus animation */
+.form-control:focus, .form-select:focus {
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
+
+/* Sidebar link hover effect */
+.sidebar .nav-link {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.sidebar .nav-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: #0d6efd;
+  transform: scaleY(0);
+  transition: transform 0.2s ease;
+}
+
+.sidebar .nav-link:hover::before {
+  transform: scaleY(1);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(13,110,253,0.3);
+  background: linear-gradient(135deg, #0056b3 0%, #0d6efd 100%);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* Modern form styling */
+.form-control, .form-select {
+  border-radius: 12px;
+  padding: 12px 16px;
+  border: 2px solid #e9ecef;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 4px rgba(13,110,253,0.1);
+  background: #ffffff;
+}
+
+/* Card hover effects */
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Modern table styling */
+.table {
+  border-radius: 12px;
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  margin-bottom: 1rem;
+  background-color: transparent;
+}
+
+.table th {
+  font-weight: 600;
+  padding: 16px;
+  background: rgba(13,110,253,0.05);
+  border-bottom: 2px solid rgba(13,110,253,0.1);
+}
+
+.table td {
+  padding: 16px;
+  border-bottom: 1px solid #e9ecef;
+  transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(13,110,253,0.02);
+}
+  transition: background 0.2s ease; }
+/* Remove stray closing brace */
+.btn-primary:hover {
+  background: linear-gradient(90deg, #0056b3 0%, #4f8cff 100%);
+}
+@media (min-width: 992px) {
+  .sidebar.active {
+    transform: translateX(0);
+  }
+  .main-content {
+    transition: all 0.3s ease;
+  }
+  .sidebar.active ~ .main-content {
+    margin-left: 280px;
+  }
+  
+  /* Desktop table improvements */
+  .card {
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+    padding: 20px !important;
+    margin-bottom: 30px;
+  }
+  
+  /* Improve table appearance */
+  table.dataTable {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100% !important;
+  }
+  
+  table.dataTable thead th {
+    padding: 15px 10px;
+    font-weight: 600;
+    color: #343a40;
+    border-bottom: 2px solid #dee2e6;
+    background-color: #f8f9fa;
+  }
+  
+  table.dataTable tbody td {
+    padding: 12px 10px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f2f2f2;
+  }
+  
+  /* Improve table controls */
+  .dataTables_wrapper .dataTables_length select {
+    min-width: 60px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+  }
+  
+  .dataTables_wrapper .dataTables_filter input {
+    min-width: 250px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+  }
+  
+  /* Improve pagination */
+  .dataTables_wrapper .dataTables_paginate .paginate_button {
+    padding: 0.4em 0.8em;
+    border-radius: 4px;
+    margin: 0 3px;
+    border: 1px solid #dee2e6;
+  }
+  
+  .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: #0d6efd !important;
+    border-color: #0d6efd !important;
+    color: white !important;
+  }
+  
+  .dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.current) {
+    background: #e9ecef !important;
+    border-color: #dee2e6 !important;
+    color: #212529 !important;
+  }
+  
+  /* Improve badge display */
+  .badge {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+    border-radius: 4px;
+  }
+  
+  /* Improve action buttons */
+  .btn-sm {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.85rem;
+    border-radius: 4px;
+  }
+}
+
+@media (max-width: 991px) {
+  .sidebar {
+    width: 250px;
+    padding: 16px 6px;
+  }
+  .sidebar.active {
+    transform: translateX(0);
+    box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+    z-index: 1050; /* Memastikan sidebar berada di atas konten */
+  }
+  .main-content {
+    margin-left: 0;
+    padding: 1.5rem 0.5rem;
+    width: 100%; /* Lebar penuh pada mobile */
+    float: none; /* Tidak menggunakan float pada mobile */
+  }
+  /* Automatic padding adjustment for mobile */
+  .sidebar.active ~ .container-fluid .main-content,
+  .sidebar.active ~ .main-content {
+    margin-left: 0; /* No margin on mobile, sidebar overlays content */
+    width: 100%; /* Lebar penuh pada mobile saat sidebar aktif */
+    transition: all 0.3s ease-in-out;
+  }
+  body.login-page .toggle-btn,
+  body.signup-page .toggle-btn {
+    display: none;
+  }
+  
+  /* Tablet-specific sidebar behavior */
+@media (min-width: 768px) and (max-width: 991px) {
+  .card-title {
+    font-size: 1.1rem;
+  }
+  .card-text {
+    font-size: 0.9rem;
+  }
+  
+  .sidebar.active ~ .container-fluid .main-content,
+  .sidebar.active ~ .main-content {
+    margin-left: 0; /* On tablets, sidebar overlays content */
+    width: 100%; /* Lebar penuh pada tablet saat sidebar aktif */
+  }
+  
+  /* Tambahan untuk tablet */
+  .main-content {
+    width: 100%;
+    float: none;
+  }
+}
+  
+  /* Improved table responsiveness */
+  .card {
+    padding: 15px !important;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  
+  .dataTables_wrapper {
+    overflow-x: hidden;
+  }
+  
+  /* Improved layout for DataTables controls */
+  .dataTables_wrapper .dataTables_length, 
+  .dataTables_wrapper .dataTables_filter {
+    width: 100%;
+    margin-bottom: 15px;
+    text-align: left;
+  }
+  
+  .dataTables_wrapper .dataTables_filter input {
+    width: 70%;
+    margin-left: 5px;
+    border-radius: 6px;
+    border: 1px solid #dee2e6;
+    padding: 6px 10px;
+  }
+  
+  /* Fix table alignment */
+  table.dataTable {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  
+  /* Improve header appearance */
+  table.dataTable thead th {
+    padding: 12px 10px;
+    border-bottom: 2px solid #e9ecef;
+    font-weight: 600;
+    color: #495057;
+  }
+  
+  /* Improve cell appearance */
+  table.dataTable tbody td {
+    padding: 10px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f2f2f2;
+  }
+  
+  /* Improve pagination controls */
+  .dataTables_paginate .paginate_button {
+    padding: 0.3em 0.8em;
+    border-radius: 4px;
+    margin: 0 2px;
+  }
+  
+  .dataTables_paginate .paginate_button.current {
+    background: #0d6efd !important;
+    border-color: #0d6efd !important;
+    color: white !important;
+  }
+}
+::-webkit-scrollbar {
+  width: 8px;
+  background: #f6f8fa;
+}
+::-webkit-scrollbar-thumb {
+  background: #e0e0e0;
+  border-radius: 8px;
+}
+
+/* Mobile-specific styles */
+@media (max-width: 767px) {
+  /* Small mobile specific adjustments */
+  .card-title {
+    font-size: 1rem;
+  }
+  .card-text {
+    font-size: 0.85rem;
+  }
+  
+  .main-content {
+    padding: 1rem 0.75rem;
+  }
+  
+  .sidebar.active ~ .container-fluid .main-content,
+  .sidebar.active ~ .main-content {
+    margin-left: 0; /* No margin on mobile, sidebar overlays content */
+  }
+  
+  /* Ensure sidebar is properly sized on small screens */
+  .sidebar {
+    width: 85%;
+    max-width: 280px;
+  }
+  
+  /* Improved table display for mobile */
+  .table-responsive {
+    border: none;
+    margin-bottom: 0;
+  }
+  
+  /* Make sure tables don't overflow on mobile */
+  .card {
+    overflow-x: hidden;
+    padding: 12px !important;
+    margin-bottom: 15px;
+  }
+  
+  /* Improve DataTables mobile display */
+  table.dataTable > tbody > tr.child ul.dtr-details > li {
+    border-bottom: 1px solid #efefef;
+    padding: 0.7em 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  table.dataTable > tbody > tr.child ul.dtr-details > li:last-child {
+    border-bottom: none;
+  }
+  
+  table.dataTable > tbody > tr.child ul.dtr-details > li .dtr-title {
+    font-weight: 600;
+    color: #495057;
+    padding-right: 10px;
+  }
+  
+  table.dataTable > tbody > tr.child ul.dtr-details > li .dtr-data {
+    text-align: right;
+    word-break: break-word;
+    max-width: 60%;
+  }
+  
+  /* Improve DataTables controls on mobile */
+  .dataTables_wrapper .dataTables_length, 
+  .dataTables_wrapper .dataTables_filter {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 12px;
+  }
+  
+  .dataTables_wrapper .dataTables_filter input {
+    width: calc(100% - 60px);
+    display: inline-block;
+  }
+  
+  .dataTables_wrapper .dataTables_info,
+  .dataTables_wrapper .dataTables_paginate {
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+  }
+  
+  /* Better spacing for mobile forms */
+  .form-control, .form-select, .btn {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+  }
+  
+  /* Improve modal display on mobile */
+  .modal-dialog {
+    margin: 10px;
+    width: auto;
+  }
+  
+  .modal-body {
+    padding: 15px 10px;
+  }
+  
+  .modal-header, .modal-footer {
+    padding: 12px 15px;
+  }
+  
+  /* Improve badge display */
+  .badge {
+    font-size: 0.8rem;
+    padding: 5px 8px;
+    white-space: normal;
+    text-align: center;
+    display: inline-block;
+  }
+  
+  /* Improve action buttons */
+  .btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+  
+  /* Improve table cell padding */
+  table.dataTable tbody td {
+    padding: 8px 6px;
+  }
+}

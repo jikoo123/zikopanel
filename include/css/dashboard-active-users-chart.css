@@ -1,0 +1,74 @@
+/**
+ * Dashboard Active Orders Chart Styles
+ * Styles for the active orders chart display on the dashboard
+ */
+
+/* Active Orders Chart Section */
+.active-users-chart-section {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Chart Container */
+.active-users-chart-section .chart-container {
+  height: 300px;
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+/* Chart Title */
+.active-users-chart-section .section-title {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+  font-weight: 600;
+}
+
+/* Chart Legend */
+.active-users-chart-section .chart-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.active-users-chart-section .legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.active-users-chart-section .legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .active-users-chart-section .chart-container {
+    height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .active-users-chart-section .chart-container {
+    height: 200px;
+  }
+  
+  .active-users-chart-section .section-title {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .active-users-chart-section .chart-container {
+    height: 180px;
+  }
+}

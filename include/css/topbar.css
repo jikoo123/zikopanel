@@ -1,0 +1,71 @@
+/* Top navbar styles moved to layout.css to avoid duplication */
+
+.main-content {
+  margin-top: 60px;
+  transition: margin-left 0.3s ease;
+}
+
+.sidebar {
+  z-index: 1030;
+}
+
+@media (min-width: 992px) {
+  .sidebar.active ~ .top-navbar {
+    left: 220px;
+    width: calc(100% - 220px);
+  }
+  /* This is now handled in style.css for consistency */
+  /* .sidebar.active ~ .container-fluid .main-content {
+    margin-left: 220px;
+  } */
+}
+
+/* Mobile styles for top navbar */
+@media (max-width: 767px) {
+  .top-navbar {
+    padding: 0.25rem 0;
+  }
+  
+  .top-navbar .container-fluid {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  
+  .top-navbar .ms-auto {
+    flex-wrap: nowrap;
+    gap: 5px !important;
+  }
+  
+  .top-navbar .fw-semibold {
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  
+  .top-navbar .btn-link {
+    padding: 2px 5px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  
+  .top-navbar .btn-danger {
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+  
+  .top-navbar img.rounded-circle {
+    width: 24px;
+    height: 24px;
+    margin-right: 2px;
+  }
+  
+  /* Ensure the sidebar toggle button is properly sized */
+  .top-navbar #sidebarToggler {
+    padding: 0;
+    margin-right: 5px;
+  }
+  
+  .top-navbar #sidebarToggler i {
+    font-size: 1.2rem;
+  }
+}
