@@ -1,3 +1,48 @@
+<?php
+session_start();
+
+// Cek apakah user sudah login
+if (!isset($_SESSION['token']) || !isset($_SESSION['role'])) {
+    // Jika session tidak ada, redirect ke halaman yang akan membuat session dari localStorage
+    echo '<script>
+    // Coba buat session dari localStorage
+    const token = localStorage.getItem("token");
+    if (token) {
+        fetch("/zikopanel/api/create_session.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ token: token })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Session berhasil dibuat, reload halaman
+                window.location.reload();
+            } else {
+                // Token tidak valid, redirect ke login
+                window.location.href = "/zikopanel/login.php";
+            }
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            window.location.href = "/zikopanel/login.php";
+        });
+    } else {
+        // Tidak ada token, redirect ke login
+        window.location.href = "/zikopanel/login.php";
+    }
+    </script>';
+    exit();
+}
+
+// Cek apakah user memiliki role admin
+if ($_SESSION['role'] !== 'admin') {
+    header('Location: /zikopanel/dashboard.php');
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -767,6 +812,35 @@
 
     // Layout.js akan menangani logout function
 
+    // Utility functions untuk menghindari duplikasi code
+    function getAuthToken() {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        alert('Anda harus login terlebih dahulu');
+        window.location.href = '/zikopanel/login.php';
+        return null;
+      }
+      return token;
+    }
+    
+    function handleAuthError() {
+      alert('Sesi Anda telah berakhir. Silakan login kembali.');
+      localStorage.removeItem('token');
+      localStorage.removeItem('role');
+      localStorage.removeItem('nama');
+      localStorage.removeItem('user_id');
+      window.location.href = '/zikopanel/login.php';
+    }
+    
+    function getAuthHeaders() {
+      const token = getAuthToken();
+      if (!token) return null;
+      return {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+      };
+    }
+
     // DataTable logic
     const userRole = localStorage.getItem('role') || 'user'; // Mendapatkan role user dari localStorage
     
@@ -1152,9 +1226,7 @@
       $.ajax({
         url: '/zikopanel/api/user.php?all=true',
         type: 'GET',
-        headers: {
-          'Authorization': 'Bearer ' + localStorage.getItem('token')
-        },
+        headers: getAuthHeaders(),
         success: function(data) {
           // Kosongkan dropdown kecuali opsi default
           $('#addWacsForm #id_user').html('<option value="">Pilih User</option>');
@@ -1169,19 +1241,7 @@
         error: function(xhr, status, error) {
           console.error('Error fetching users:', error);
           if (xhr.status === 401) {
-            // Session expired, redirect to login
-            Swal.fire({
-              icon: 'error',
-              title: 'Sesi Berakhir',
-              text: 'Sesi Anda telah berakhir. Silakan login kembali.',
-              confirmButtonColor: '#43cea2'
-            }).then(() => {
-              localStorage.removeItem('token');
-              localStorage.removeItem('role');
-              localStorage.removeItem('nama');
-              localStorage.removeItem('user_id');
-              window.location.href = '/zikopanel/login.php';
-            });
+            handleAuthError();
           } else {
             Swal.fire({
               icon: 'error',
@@ -1601,9 +1661,7 @@
             type: 'DELETE',
             contentType: 'application/json',
             data: JSON.stringify({ id: id }),
-            headers: {
-              'Authorization': 'Bearer ' + localStorage.getItem('token')
-            },
+            headers: getAuthHeaders(),
             success: function(response) {
               Swal.fire({
                 icon: 'success',
@@ -1658,9 +1716,7 @@
         type: 'POST',
         contentType: 'application/json',
         data: JSON.stringify(formData),
-        headers: {
-          'Authorization': 'Bearer ' + localStorage.getItem('token')
-        },
+        headers: getAuthHeaders(),
         success: function(response) {
           // Tutup modal
           $('#addWacsModal').modal('hide');
@@ -1718,9 +1774,7 @@
         type: 'PUT',
         contentType: 'application/json',
         data: JSON.stringify(formData),
-        headers: {
-          'Authorization': 'Bearer ' + localStorage.getItem('token')
-        },
+        headers: getAuthHeaders(),
         success: function(response) {
           // Tutup modal
           $('#editWacsModal').modal('hide');

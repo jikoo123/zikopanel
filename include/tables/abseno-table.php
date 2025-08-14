@@ -1,3 +1,48 @@
+<?php
+session_start();
+
+// Cek apakah user sudah login
+if (!isset($_SESSION['token']) || !isset($_SESSION['role'])) {
+    // Jika session tidak ada, redirect ke halaman yang akan membuat session dari localStorage
+    echo '<script>
+    // Coba buat session dari localStorage
+    const token = localStorage.getItem("token");
+    if (token) {
+        fetch("/zikopanel/api/create_session.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ token: token })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Session berhasil dibuat, reload halaman
+                window.location.reload();
+            } else {
+                // Token tidak valid, redirect ke login
+                window.location.href = "/zikopanel/login.php";
+            }
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            window.location.href = "/zikopanel/login.php";
+        });
+    } else {
+        // Tidak ada token, redirect ke login
+        window.location.href = "/zikopanel/login.php";
+    }
+    </script>';
+    exit();
+}
+
+// Cek apakah user memiliki role admin
+if ($_SESSION['role'] !== 'admin') {
+    header('Location: /zikopanel/dashboard.php');
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -922,6 +967,35 @@
 
     // Layout.js akan menangani topbar logic dan logout function
 
+    // Utility functions untuk menghindari duplikasi code
+    function getAuthToken() {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        alert('Anda harus login terlebih dahulu');
+        window.location.href = '/zikopanel/login.php';
+        return null;
+      }
+      return token;
+    }
+    
+    function handleAuthError() {
+      alert('Sesi Anda telah berakhir. Silakan login kembali.');
+      localStorage.removeItem('token');
+      localStorage.removeItem('role');
+      localStorage.removeItem('nama');
+      localStorage.removeItem('user_id');
+      window.location.href = '/zikopanel/login.php';
+    }
+    
+    function getAuthHeaders() {
+      const token = getAuthToken();
+      if (!token) return null;
+      return {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+      };
+    }
+
     // DataTable logic
     const userRole = localStorage.getItem('role') || 'user';
     const userId = localStorage.getItem('user_id');
@@ -1156,19 +1230,13 @@
         $('.mobile-list-container').empty();
       
       // Dapatkan token dari localStorage
-      const token = localStorage.getItem('token');
-      if (!token) {
-        alert('Anda harus login terlebih dahulu');
-        window.location.href = '/zikopanel/login.php';
-        return;
-      }
+      const token = getAuthToken();
+      if (!token) return;
       
       $.ajax({
         url: apiUrl,
         type: 'GET',
-        headers: {
-          'Authorization': 'Bearer ' + token
-        },
+        headers: getAuthHeaders(),
         success: function(data) {
           // Hapus indikator loading
           const loadingIndicator = document.getElementById('loading-indicator');
@@ -1481,8 +1549,7 @@
           
           // Jika error 401 Unauthorized, redirect ke login
           if (jqXHR.status === 401) {
-            alert('Sesi Anda telah berakhir. Silakan login kembali.');
-            window.location.href = '/zikopanel/login.php';
+            handleAuthError();
           }
         }
       });
@@ -1668,21 +1735,15 @@
           setLoading(button, true);
           
           // Dapatkan token dari localStorage
-          const token = localStorage.getItem('token');
-          if (!token) {
-            alert('Anda harus login terlebih dahulu');
-            window.location.href = '/zikopanel/login.php';
-            return;
-          }
+      const token = getAuthToken();
+      if (!token) return;
           
           $.ajax({
             url: '/zikopanel/api/abseno.php',
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify(data),
-            headers: {
-              'Authorization': 'Bearer ' + token
-            },
+            headers: getAuthHeaders(),
             success: function(response) {
               $('#addOrderModal').modal('hide');
               $('#addOrderForm')[0].reset();
@@ -1713,21 +1774,15 @@
           setLoading(button, true);
           
           // Dapatkan token dari localStorage
-          const token = localStorage.getItem('token');
-          if (!token) {
-            alert('Anda harus login terlebih dahulu');
-            window.location.href = '/zikopanel/login.php';
-            return;
-          }
+      const token = getAuthToken();
+      if (!token) return;
           
           // Fetch data untuk edit
           $.ajax({
             url: '/zikopanel/api/abseno.php',
             type: 'GET',
             data: { id: id },
-            headers: {
-              'Authorization': 'Bearer ' + token
-            },
+            headers: getAuthHeaders(),
             success: function(data) {
               // Populate form fields
               $('#editId').val(data.id);
@@ -1843,21 +1898,15 @@
           setLoading(button, true);
           
           // Dapatkan token dari localStorage
-          const token = localStorage.getItem('token');
-          if (!token) {
-            alert('Anda harus login terlebih dahulu');
-            window.location.href = '/zikopanel/login.php';
-            return;
-          }
+      const token = getAuthToken();
+      if (!token) return;
           
           $.ajax({
             url: '/zikopanel/api/abseno.php',
             type: 'PUT',
             contentType: 'application/json',
             data: JSON.stringify(data),
-            headers: {
-              'Authorization': 'Bearer ' + token
-            },
+            headers: getAuthHeaders(),
             success: function(response) {
               $('#editOrderModal').modal('hide');
               alert('Data berhasil diupdate');
@@ -1888,21 +1937,15 @@
             setLoading(button, true);
             
             // Dapatkan token dari localStorage
-            const token = localStorage.getItem('token');
-            if (!token) {
-              alert('Anda harus login terlebih dahulu');
-              window.location.href = '/zikopanel/login.php';
-              return;
-            }
+      const token = getAuthToken();
+      if (!token) return;
             
             $.ajax({
               url: '/zikopanel/api/abseno.php',
               type: 'DELETE',
               contentType: 'application/json',
               data: JSON.stringify({ id: id }),
-              headers: {
-                'Authorization': 'Bearer ' + token
-              },
+              headers: getAuthHeaders(),
               success: function(response) {
                 alert('Data berhasil dihapus');
                 fetchData();
@@ -1929,9 +1972,7 @@
         $.ajax({
           url: '/zikopanel/api/user.php?all=true',
           type: 'GET',
-          headers: {
-            'Authorization': 'Bearer ' + localStorage.getItem('token')
-          },
+          headers: getAuthHeaders(),
           success: function(data) {
             // Kosongkan dropdown kecuali opsi default
             $('#addIdUser').html('<option value="">Pilih User</option>');
@@ -1946,8 +1987,7 @@
           error: function(xhr, status, error) {
             console.error('Error fetching users:', error);
             if (xhr.status === 401) {
-              alert('Sesi Anda telah berakhir. Silakan login kembali.');
-              window.location.href = '/zikopanel/login.php';
+              handleAuthError();
             } else {
               alert('Gagal memuat data user: ' + (xhr.responseJSON ? xhr.responseJSON.error : error));
             }
